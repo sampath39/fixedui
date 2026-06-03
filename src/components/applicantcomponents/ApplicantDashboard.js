@@ -14,6 +14,7 @@ import botImage from '../../images/dashboard/mobilebanners/Bot.png';
 import characterImg from '../../images/dashboard/mobilebanners/Group.png';
 import './ApplicantDashboard.css';
 import flameImg from '../../images/dashboard/flame.png';
+import group1465 from '../../images/dashboard/group-1465.svg';
 import GuidedTour from "./GuidedTour";
 import defaultAvatarImg from '../../images/user/avatar/image-01.jpg';
 import { useLocation } from "react-router-dom";
@@ -47,6 +48,7 @@ const ApplicantDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [imageMap, setImageMap] = useState({});
   const [isLeaderboardModalOpen, setIsLeaderboardModalOpen] = useState(false);
+  const [isPointsModalOpen, setIsPointsModalOpen] = useState(false);
   const [modalLeaderboard, setModalLeaderboard] = useState([]);
   const [modalLoading, setModalLoading] = useState(false);
   // const [contRecJobs, setCountRecJobs] = useState(0);
@@ -891,29 +893,64 @@ const allLoadingDone =
     </div>
   </div>
 </div>) : (
-                  <div className="display-flex robo-container" >
-                    <div className="card robo-card" onClick={() => navigate('/applicant-lmscourses-list')} style={{ cursor: 'pointer' }}>
-                      <div className="container">
+                  <div className="display-flex" style={{ width: '100%', justifyContent: 'center', paddingTop: '0px', paddingBottom: '10px' }}>
+                    <div 
+                      onClick={() => navigate('/applicant-lmscourses-list')} 
+                      style={{ 
+                        cursor: 'pointer',
+                        background: 'transparent linear-gradient(282deg, #FBBB5C 0%, #E66A0E 100%) 0% 0% no-repeat padding-box',
+                        boxShadow: '0px 0px 15px #F7AA4B',
+                        borderRadius: '6px',
+                        height: '111px',
+                        width: '100%',
+                        position: 'relative',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        padding: '0 30px'
+                      }}
+                    >
+                      <img 
+                        src={group1465} 
+                        alt="LMS Assignments Illustration" 
+                        style={{ 
+                          position: 'absolute',
+                          left: '10px',
+                          bottom: '-10px',
+                          width: '245px',
+                          height: '189px',
+                          objectFit: 'contain'
+                        }} 
+                      />
 
-                        <div className="robo-img ">
-                          <span>
-                            <a>
-                              <i className="fa fa-laptop" style={{ fontSize: "150px", color: "#5F6368", padding: "50px 0" }}></i>
-                            </a>
-                          </span>
-                        </div>
+                      <div style={{ marginLeft: '250px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                        <span style={{
+                          textAlign: 'left',
+                          font: 'normal normal bold 22px/33px Poppins',
+                          letterSpacing: '0px',
+                          color: '#6A2E00',
+                          margin: 0
+                        }}>
+                          <span style={{ color: '#FFFFFF' }}>Get started your</span> LMS Assignments
+                        </span>
 
-                        <div className="robo-card-text">
-                          <p className="robo-card-para">
-                            <span style={{ fontSize: "24px", fontWeight: "1200", color: "#7E3601", cursor: "pointer" }}>LMS Assignments</span>
-                          </p>
-
-                          <button onClick={(e) => { e.stopPropagation(); navigate('/applicant-lmscourses-list'); }}>
-                            Get started
-                          </button>
-
-                        </div>
-
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); navigate('/applicant-lmscourses-list'); }}
+                          style={{
+                            background: '#FFFFFF',
+                            borderRadius: '4px',
+                            color: '#1A1A1A',
+                            fontFamily: 'Poppins, sans-serif',
+                            fontWeight: 'bold',
+                            fontSize: '14px',
+                            border: 'none',
+                            padding: '10px 24px',
+                            cursor: 'pointer',
+                            boxShadow: '0px 3px 6px #00000029'
+                          }}
+                        >
+                          Get Started
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -936,9 +973,20 @@ const allLoadingDone =
 
 ) : (
    <>
-                    <div className="progress-text">
-                      <p>Badge achievement level </p>
-                      {Math.round((cappedScore / goldScore) * 100)}%
+                    <div className="progress-text" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <p style={{ margin: 0 }}>Badge achievement level {Math.round((cappedScore / goldScore) * 100)}%</p>
+                      <span
+                        onClick={() => setIsPointsModalOpen(true)}
+                        style={{
+                          cursor: 'pointer',
+                          fontSize: '13px',
+                          color: '#E66A0E',
+                          fontWeight: 'bold',
+                          textDecoration: 'underline'
+                        }}
+                      >
+                        Learn More
+                      </span>
                     </div>
                     <div style={{ position: "relative" }}>
                       <div className="badge-bar">
@@ -1916,6 +1964,84 @@ const allLoadingDone =
           rank: userRank
         }}
       />
+
+      {/* Points Info Modal */}
+      {isPointsModalOpen && (
+        <div className="score-modal-overlay" onClick={() => setIsPointsModalOpen(false)}>
+          <div className="score-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="score-modal-header">
+              <h2>How do points work?</h2>
+              <button className="score-modal-close-btn" onClick={() => setIsPointsModalOpen(false)}>×</button>
+            </div>
+            <div className="score-modal-body">
+              <p>You can earn points by taking one of the actions below.</p>
+              
+              <ul className="score-modal-list">
+                <li className="score-modal-card">
+                  <div className="score-modal-left">
+                    <div className="score-modal-icon-wrap">🏆</div>
+                    <div className="score-modal-details">
+                      <span className="score-modal-title">Conquer The Challenge</span>
+                      <span className="score-modal-sub">Hackathon Submission</span>
+                    </div>
+                  </div>
+                  <span className="score-modal-value">+25 Points</span>
+                </li>
+
+                <li className="score-modal-card">
+                  <div className="score-modal-left">
+                    <div className="score-modal-icon-wrap">🧠</div>
+                    <div className="score-modal-details">
+                      <span className="score-modal-title">Prove Your Expertise</span>
+                      <span className="score-modal-sub">Skill Validation Test</span>
+                    </div>
+                  </div>
+                  <span className="score-modal-value">+20 Points</span>
+                </li>
+
+                <li className="score-modal-card">
+                  <div className="score-modal-left">
+                    <div className="score-modal-icon-wrap">🚀</div>
+                    <div className="score-modal-details">
+                      <span className="score-modal-title">Ignite Your Journey</span>
+                      <span className="score-modal-sub">Hackathon Registration</span>
+                    </div>
+                  </div>
+                  <span className="score-modal-value">+5 Points</span>
+                </li>
+
+                <li className="score-modal-card">
+                  <div className="score-modal-left">
+                    <div className="score-modal-icon-wrap">🤝</div>
+                    <div className="score-modal-details">
+                      <span className="score-modal-title">Link With Leaders</span>
+                      <span className="score-modal-sub">Mentor Connect Registration</span>
+                    </div>
+                  </div>
+                  <span className="score-modal-value">+5 Points</span>
+                </li>
+
+                <li className="score-modal-card">
+                  <div className="score-modal-left">
+                    <div className="score-modal-icon-wrap">📺</div>
+                    <div className="score-modal-details">
+                      <span className="score-modal-title">Catch The Vibe</span>
+                      <span className="score-modal-sub">Watching Tech Buzz Shorts</span>
+                    </div>
+                  </div>
+                  <span className="score-modal-value">+2 Points</span>
+                </li>
+              </ul>
+
+              <div className="score-modal-footer">
+                <button onClick={() => setIsPointsModalOpen(false)}>
+                  Got It!
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );

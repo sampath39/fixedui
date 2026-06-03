@@ -702,7 +702,7 @@ function ApplicantNavBar() {
                       style={{ fontSize: "20px", color: "#ff8a00" }}
                     />
                   </span>
-                  <span className="dash-titles" style={{ textTransform: "none", color: "#333", fontSize: "16px" }}>
+                  <span className="dash-titles" style={{ textTransform: "none", color: "#333", fontSize: "16px", whiteSpace: "nowrap" }}>
                     LMS Assignments
                   </span>
                 </Link>
